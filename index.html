@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gokul G — Digital Marketing Specialist | Office Admin &amp; HR Portfolio</title>
+  <meta name="description" content="Official bilingual portfolio and CV of Gokul G — 6+ years experience in Meta Ads, Digital Marketing, Office Administration, and HR Coordination. 36+ brands managed across Kerala & international markets." />
+  <meta property="og:title" content="Gokul G — Digital Marketing, Office Admin &amp; HR Portfolio" />
+  <meta property="og:description" content="6+ Years Experience • 36+ Brands Managed • 400 Leads &amp; Inquiries in 7 Days (₹25.29 avg cost)." />
+  <meta property="og:image" content="assets/gokul-dp.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link">
+        <div id="nav-avatar" class="brand-avatar">GG</div>
+        <div>
+          <div id="nav-name" class="brand-name">Gokul G</div>
+          <div id="nav-subtitle" class="brand-sub">Portfolio &amp; CV</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#case-studies" data-i18n="nav_cases">Case Studies</a>
+        <a href="#featured" data-i18n="nav_projects">Projects</a>
+        <a href="#pulse" data-i18n="nav_pulse">Live Updates</a>
+        <a href="#designs" data-i18n="nav_designs">Designs</a>
+        <a href="#experience" data-i18n="nav_exp">Experience</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="lang-en" class="lang-btn active" onclick="setLang('en')">EN</button>
+          <button id="lang-ml" class="lang-btn" onclick="setLang('ml')">മലയാളം</button>
+        </div>
+
+        <button id="theme-toggle" class="icon-btn" onclick="toggleTheme()" title="Toggle Light / Dark Mode" aria-label="Toggle theme">
+          <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+
+        <button class="btn btn-secondary btn-sm" onclick="openAdminGate()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span class="hide-xs" data-i18n="btn_admin">Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container no-print">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-meta-row">
+          <span id="hero-location" class="pill"></span>
+          <span id="hero-relocation" class="pill pill-accent"></span>
+        </div>
+        <h1 id="hero-name" class="hero-title">Gokul G</h1>
+        <p id="hero-headline" class="hero-role"></p>
+        <p id="hero-summary" class="hero-summary"></p>
+
+        <div class="hero-cta-row">
+          <button class="btn btn-primary" onclick="openCVModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            <span data-i18n="btn_view_cv">View / Download CV (PDF)</span>
+          </button>
+          <a id="hero-whatsapp" href="#" target="_blank" rel="noopener" onclick="trackEvent('whatsapp')" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span data-i18n="btn_whatsapp">WhatsApp</span>
+          </a>
+          <button class="btn btn-secondary" onclick="openCardModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg>
+            <span data-i18n="btn_card">Digital Card</span>
+          </button>
+        </div>
+
+        <!-- One-Click Social & Online Presence Hub -->
+        <div id="hero-social-hub" class="social-hub"></div>
+      </div>
+
+      <aside class="card hero-card">
+        <div id="hero-photo-box" class="portrait-frame"></div>
+        <div id="card-role-label" class="hero-card-label"></div>
+        <div id="card-status" class="hero-card-status"></div>
+        <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="openAdminGate('profile')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span data-i18n="btn_change_photo">Update Photo in Admin</span>
+        </button>
+      </aside>
+    </section>
+
+    <!-- KEY METRICS STRIP -->
+    <section id="stats-strip" class="stats-grid" aria-label="Key Career Highlights"></section>
+
+    <!-- ANONYMIZED META ADS CASE STUDIES -->
+    <section id="case-studies" class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-i18n="privacy_badge">Client-Confidential • Data-Only Summary</span>
+          </div>
+          <h2 class="section-title" data-i18n="cs_title">7-Day Meta Ads Case Studies</h2>
+          <p class="section-desc" data-i18n="cs_subtitle"></p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="openAdminGate('cases')">+ <span data-i18n="btn_add_case">Add Case Study</span></button>
+      </div>
+
+      <div id="cs-filters" class="chip-row"></div>
+
+      <div class="card chart-panel">
+        <div class="chart-top">
+          <div>
+            <div style="font-size:15px;font-weight:700;" data-i18n="chart_title">Results &amp; Cost Efficiency by Industry</div>
+            <div style="font-size:12px;color:var(--text-muted);" data-i18n="chart_sub">Snapshot period: 19–25 Dec 2026 (no client names or screenshots disclosed)</div>
+          </div>
+          <div class="lang-switch">
+            <button id="metric-leads" class="lang-btn active" onclick="setChartMetric('leads')" data-i18n="metric_leads">Leads</button>
+            <button id="metric-cpl" class="lang-btn" onclick="setChartMetric('cpl')" data-i18n="metric_cpl">Cost / Result (₹)</button>
+            <button id="metric-spend" class="lang-btn" onclick="setChartMetric('spend')" data-i18n="metric_spend">Ad Spend (₹)</button>
+          </div>
+        </div>
+        <div id="cs-chart" class="chart-bars"></div>
+      </div>
+
+      <div id="cs-grid" class="cs-grid"></div>
+    </section>
+
+    <!-- FEATURED WEBSITE PROJECT (SCILINTA) -->
+    <section id="featured" class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow" data-i18n="proj_eyebrow">Team Website Project</div>
+          <h2 class="section-title" data-i18n="proj_title">Featured Live Website</h2>
+        </div>
+      </div>
+      <div id="featured-project-card"></div>
+    </section>
+
+    <!-- LIVE DAILY DIGITAL MARKETING PULSE -->
+    <section id="pulse" class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow" id="pulse-status-label">Digital Marketing Pulse</div>
+          <h2 class="section-title" data-i18n="pulse_title">Daily Digital Marketing Updates</h2>
+          <p class="section-desc" data-i18n="pulse_sub"></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="fetchLiveMarketingNews(true)" data-i18n="btn_refresh">Refresh Feed</button>
+          <button class="btn btn-soft btn-sm" onclick="openAdminGate('pulse')">+ <span data-i18n="btn_post_tip">Post Update</span></button>
+        </div>
+      </div>
+      <div id="pulse-grid" class="pulse-grid"></div>
+    </section>
+
+    <!-- CANVA DESIGN GALLERY (5 UPLOAD SLOTS) -->
+    <section id="designs" class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow" data-i18n="dg_eyebrow">Creative Portfolio • 5 Spaces Ready</div>
+          <h2 class="section-title" data-i18n="dg_title">Canva Designs &amp; Creative Gallery</h2>
+          <p class="section-desc" data-i18n="dg_subtitle"></p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openAdminGate('designs')" data-i18n="btn_upload_design">Upload Canva Design</button>
+      </div>
+      <div id="dg-filters" class="chip-row"></div>
+      <div id="dg-grid" class="gallery-grid"></div>
+    </section>
+
+    <!-- EXPERIENCE, SKILLS, EDUCATION -->
+    <section id="experience" class="section">
+      <div class="two-col-exp">
+        <div>
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="exp_title">Work Experience</h2>
+            <button class="btn btn-secondary btn-sm" onclick="openAdminGate('experience')" data-i18n="btn_edit">Edit</button>
+          </div>
+          <div id="exp-list" class="exp-list"></div>
+        </div>
+
+        <div>
+          <div class="card side-panel">
+            <h3 style="margin:0 0 16px;font-size:18px;font-weight:800;" data-i18n="skills_title">Core Competencies &amp; Tools</h3>
+            <div id="skills-wrap"></div>
+          </div>
+
+          <div class="card side-panel">
+            <h3 style="margin:0 0 16px;font-size:18px;font-weight:800;" data-i18n="edu_title">Education &amp; Certifications</h3>
+            <div id="edu-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="card contact-box">
+        <div>
+          <h2 class="section-title" data-i18n="contact_title">Let's Work Together</h2>
+          <p class="section-desc" style="margin-bottom:20px;" data-i18n="contact_sub"></p>
+          <div id="contact-links"></div>
+        </div>
+
+        <form id="inquiry-form" onsubmit="submitInquiry(event)" class="form-grid">
+          <div class="form-grid two">
+            <div>
+              <label class="field-label" data-i18n="f_name">Your Name / Company</label>
+              <input id="inq-name" type="text" required class="input" placeholder="e.g. Rahul / HR Team" />
+            </div>
+            <div>
+              <label class="field-label" data-i18n="f_contact">Email or Phone</label>
+              <input id="inq-contact" type="text" required class="input" placeholder="name@company.com / +91..." />
+            </div>
+          </div>
+          <div>
+            <label class="field-label" data-i18n="f_role">Opportunity / Service</label>
+            <input id="inq-role" type="text" class="input" placeholder="e.g. Digital Marketing Specialist / Meta Ads" />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="f_msg">Message</label>
+            <textarea id="inq-msg" rows="4" required class="input" placeholder="Share role details, location, or campaign goals..."></textarea>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;">
+            <button type="submit" class="btn btn-primary" data-i18n="btn_send">Send Inquiry</button>
+            <span style="font-size:12px;color:var(--text-muted);" data-i18n="inq_note">Saved to Admin Panel → Inquiries</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div id="footer-copy">© 2026 Gokul G — Portfolio &amp; CV</div>
+      <div class="footer-links">
+        <button class="text-link-btn" onclick="openCVModal()" data-i18n="btn_view_cv">View / Download CV (PDF)</button>
+        <button class="text-link-btn" onclick="openCardModal()" data-i18n="btn_card">Digital Card</button>
+        <button class="text-link-btn" onclick="openAdminGate()" data-i18n="btn_admin">Admin</button>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast hidden no-print"></div>
+
+  <!-- MODAL: A4 CV PREVIEW -->
+  <div id="cv-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('cv-modal')">
+    <div class="modal-panel" style="max-width:860px;">
+      <div class="modal-head no-print">
+        <div>
+          <h3 style="margin:0;font-size:17px;font-weight:800;" data-i18n="cv_modal_title">Live Auto-Synced A4 CV</h3>
+          <div style="font-size:12px;color:var(--text-muted);" data-i18n="cv_modal_sub">Updates automatically from your Admin Panel edits &amp; active language.</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-primary btn-sm" onclick="window.print()" data-i18n="btn_print_cv">Print / Save as PDF</button>
+          <button class="icon-btn" onclick="closeModal('cv-modal')" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div id="cv-print-area" class="cv-sheet"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: DIGITAL VISITING CARD -->
+  <div id="card-modal" class="modal-backdrop hidden no-print" onclick="if(event.target===this) closeModal('card-modal')">
+    <div class="modal-panel" style="max-width:420px;">
+      <div class="modal-head">
+        <h3 style="margin:0;font-size:17px;font-weight:800;" data-i18n="card_title">Digital Visiting Card</h3>
+        <button class="icon-btn" onclick="closeModal('card-modal')" aria-label="Close">✕</button>
+      </div>
+      <div class="vcard-preview">
+        <div id="v-avatar" class="vcard-avatar">GG</div>
+        <div id="v-name" style="font-size:21px;font-weight:800;"></div>
+        <div id="v-headline" style="font-size:12px;opacity:0.9;margin-top:4px;"></div>
+        <div id="v-meta" style="font-size:12px;opacity:0.9;margin-top:10px;line-height:1.6;"></div>
+        <div id="v-url" class="vcard-url"></div>
+      </div>
+      <div class="form-grid two">
+        <button class="btn btn-primary btn-sm" onclick="copyPortfolioLink()" data-i18n="btn_copy_link">Copy Link</button>
+        <button class="btn btn-secondary btn-sm" onclick="downloadVCard()" data-i18n="btn_save_vcf">Save Contact (.vcf)</button>
+      </div>
+      <a id="v-share-wa" href="#" target="_blank" rel="noopener" class="btn btn-soft btn-sm" style="width:100%;margin-top:10px;" data-i18n="btn_share_wa">Share Portfolio on WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- MODAL: LIGHTBOX -->
+  <div id="lightbox-modal" class="modal-backdrop hidden no-print" onclick="if(event.target===this) closeModal('lightbox-modal')">
+    <div class="modal-panel" style="max-width:760px;">
+      <div class="modal-head">
+        <div>
+          <div id="lb-title" style="font-weight:800;font-size:15px;"></div>
+          <div id="lb-meta" style="font-size:12px;color:var(--text-muted);"></div>
+        </div>
+        <button class="icon-btn" onclick="closeModal('lightbox-modal')" aria-label="Close">✕</button>
+      </div>
+      <div id="lb-body" style="display:flex;justify-content:center;background:var(--bg);border-radius:12px;overflow:hidden;padding:8px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN PIN -->
+  <div id="pin-modal" class="modal-backdrop hidden no-print" onclick="if(event.target===this) closeModal('pin-modal')">
+    <div class="modal-panel" style="max-width:340px;text-align:center;">
+      <h3 style="margin:0 0 6px;font-size:18px;font-weight:800;" data-i18n="admin_lock_title">Admin Panel Login</h3>
+      <p style="margin:0 0 16px;font-size:12.5px;color:var(--text-muted);" data-i18n="admin_lock_sub">Enter your Admin PIN (default: 2027)</p>
+      <form onsubmit="verifyAdminPin(event)">
+        <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="10" class="input" style="text-align:center;font-weight:800;letter-spacing:0.25em;margin-bottom:10px;" placeholder="••••" />
+        <div id="pin-error" style="font-size:12px;color:var(--danger);margin-bottom:10px;display:none;"></div>
+        <div class="form-grid two">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('pin-modal')" data-i18n="btn_cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="btn_unlock">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: FULL ADMIN PANEL -->
+  <div id="admin-modal" class="modal-backdrop hidden no-print" onclick="if(event.target===this) closeModal('admin-modal')">
+    <div class="modal-panel" style="max-width:920px;">
+      <div class="modal-head">
+        <div>
+          <h3 style="margin:0;font-size:18px;font-weight:800;" data-i18n="admin_title">Portfolio Admin Panel</h3>
+          <div style="font-size:12px;color:var(--text-muted);" data-i18n="admin_sub">Edit profile &amp; social links, upload photo &amp; Canva designs, manage case studies &amp; Daily Pulse.</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-secondary btn-sm" onclick="lockAdmin()" data-i18n="btn_lock">Lock</button>
+          <button class="icon-btn" onclick="closeModal('admin-modal')" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div id="admin-tabs" class="chip-row"></div>
+      <div id="admin-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
