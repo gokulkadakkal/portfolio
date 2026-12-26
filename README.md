@@ -1,18 +1,23 @@
-# Gokul G — Bilingual Portfolio, CV & Admin Panel
+# Gokul G — Digital Marketing Portfolio
 
-Live Website: **`https://gokulkadakkal.github.io/portfolio/`**
+Live URL: **`https://gokulkadakkal.github.io/portfolio/`**
 
-## സവിശേഷതകൾ (Features)
-- **EN | മലയാളം Instant Switch** — സൈറ്റും A4 CV PDF-ഉം ഇരു ഭാഷയിലും.
-- **Auto-Synced Printable A4 CV** — *"View / Download CV (PDF)"* ക്ലിക്ക് ചെയ്ത് Print / Save as PDF ചെയ്യാം.
-- **7-Day Anonymized Meta Ads Case Studies** — 5 മേഖലകൾ (400 Leads & Inquiries • ₹10,117.88 Spend • ₹25.29 Avg Cost/Result) — **ക്ലയന്റുകളുടെ പേരുകളോ സ്ക്രീൻഷോട്ടുകളോ ഒരിക്കലും ഇല്ല**.
-- **Featured Website Project** — [Scilinta Premium Menstrual Hygiene Solutions](https://scilinta.com/) (Built by Gokul G & Team).
-- **Live Daily Digital Marketing Updates** — ദിവസേനയുള്ള ഡിജിറ്റൽ മാർക്കറ്റിംഗ് വാർത്തകൾ ഓട്ടോമാറ്റിക് RSS ഫീഡിലൂടെ കാണിക്കും + Admin Panel-ൽ നിന്ന് സ്വന്തം കുറിപ്പുകളും ചേർക്കാം.
-- **5 Canva Design Upload Slots** — നിങ്ങളുടെ Canva ഡിസൈനുകൾ Admin Panel വഴി അപ്‌ലോഡ് ചെയ്യാം.
-- **One-Click Social Hub** — LinkedIn (ലൈവ്), Facebook, YouTube, Instagram, Blog (Sportset Malayalam) എന്നിവ `data.js`-ലോ Admin Panel → Profile & Links-ലോ ലിങ്ക് ചേർത്താൽ തനിയെ ആക്ടീവ് ആകും.
-- **Digital Visiting Card (.vcf)** — Copy Link + Android/iPhone Contacts-ലേക്ക് സേവ് ചെയ്യാം + WhatsApp Share.
-- **Admin Panel** — Default PIN: `2027` *(Admin Panel → Stats & Sync-ൽ PIN മാറ്റാം!)*.
-  - മാറ്റങ്ങൾ ഈ ബ്രൗസറിൽ ഉടൻ സേവ് ആകും. എല്ലാ സന്ദർശകർക്കും കാണാൻ **Admin Panel → Stats & Sync → Download `data.js`** ക്ലിക്ക് ചെയ്ത് ആ ഫയൽ GitHub-ലെ `data.js`-ലേക്ക് അപ്‌ലോഡ് ചെയ്യുക.
+## Architecture
+- `index.html` — Pure public portfolio (no admin controls, no empty gallery placeholders, no frontend passwords)
+- `styles.css` — Dark navy SaaS design system (`#0B1120` / `#111827` / `#1E293B` / `#3B82F6` / `#22D3EE`, Plus Jakarta Sans + Inter)
+- `data.js` — Clean public portfolio data (no PINs, no credentials, no confidential client names)
+- `app.js` — Public interactivity (EN/ML toggle, mobile menu, case study filters & comparison chart, case study detail modal, gallery lightbox, scroll reveal)
+- `insights.html` — Dedicated Marketing Insights page (live Google News RSS feed via `rss2json` with curated fallback notes)
+- `admin.html` / `admin.js` — Separate unlinked local `data.js` content builder (**not** authenticated; see Security Note below)
+- `assets/gokul-dp.jpg` — Profile portrait
+- `assets/Gokul_G_CV.pdf` — Direct downloadable CV PDF
+- `images/` — Approved Scilinta Canva creatives
 
-## Privacy Note
-ഈ GitHub repository **PUBLIC** ആണ്. അതിനാൽ ക്ലയന്റുകളുടെ പേരുകളോ, സ്വകാര്യ Meta Ads സ്ക്രീൻഷോട്ടുകളോ, വീഡിയോകളോ ഒരിക്കലും ഇവിടെ അപ്‌ലോഡ് ചെയ്യരുത്.
+## Security & Backend Limitation
+GitHub Pages is a **static file host** with no backend authentication or database. Frontend passwords/PINs do **not** provide real security, so the old hardcoded PIN (`2027`) has been removed from `data.js`. To edit content permanently without touching code or to accept private inquiries securely, connect a backend such as Firebase Auth + Firestore, Supabase, or a serverless form API.
+
+## GitHub Pages Deployment Steps
+1. Push all files to the `main` branch of `gokulkadakkal/portfolio`.
+2. In GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `/ (root)` → Save**.
+3. Wait 1–2 minutes for the build to complete at `https://gokulkadakkal.github.io/portfolio/`.
+4. All asset links use relative paths (`styles.css`, `assets/...`, `images/...`, `insights.html`) so everything works cleanly under `/portfolio/`.

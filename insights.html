@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Insights — Gokul G</title>
+  <meta name="description" content="Daily digital marketing updates and curated notes on Meta Ads, lead generation, and regional content by Gokul G." />
+  <meta name="theme-color" content="#0B1120" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Gokul G — Home">
+        <span class="monogram" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M13.5 9.5A6.5 6.5 0 1 0 14.2 21.5V16.2H10.5" stroke="#3B82F6" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M26.5 11.2A6.5 6.5 0 1 0 26.8 21.2V16.2H22.2" stroke="#22D3EE" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text-wrap">
+          <span>Gokul G</span>
+          <span class="brand-sub">Insights</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="Navigation">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#selected-work">Selected Work</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <a href="index.html" class="btn btn-secondary btn-sm">← Portfolio</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header row">
+        <div>
+          <span class="eyebrow" id="feed-status">Curated Notes · Digital Marketing</span>
+          <h1 class="section-title" style="margin-top:6px;">Marketing Insights &amp; Daily Updates</h1>
+          <p class="section-desc">Live digital marketing headlines alongside practical campaign notes on Meta Ads, lead quality, and regional content.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="refreshFeed()">Refresh Live Feed</button>
+      </div>
+
+      <div id="live-grid" class="insights-compact" style="margin-bottom:28px;"></div>
+      <div id="notes-grid" class="insights-compact"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Gokul G. All rights reserved.</div>
+      <nav class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#selected-work">Selected Work</a>
+        <a href="assets/Gokul_G_CV.pdf" download="Gokul_G_CV.pdf">Download CV</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+    function renderNotes() {
+      const notes = (window.PORTFOLIO_DATA && window.PORTFOLIO_DATA.insights) || [];
+      document.getElementById('notes-grid').innerHTML = notes.map(it => `
+        <article class="insight-card">
+          <div>
+            <div class="insight-meta"><span class="insight-tag">${esc(it.tag)}</span><span>${esc(it.date)}</span></div>
+            <h2 class="insight-title">${esc(it.titleEn)}</h2>
+            <p class="insight-summary" style="margin-top:8px;">${esc(it.summaryEn)}</p>
+          </div>
+          ${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;">Reference ↗</a>` : ''}
+        </article>`).join('');
+    }
+
+    function refreshFeed() {
+      const status = document.getElementById('feed-status');
+      status.textContent = 'Fetching Live Feed...';
+      const rssUrl = encodeURIComponent('https://news.google.com/rss/search?q=digital+marketing+OR+Meta+Ads&hl=en-IN&gl=IN&ceid=IN:en');
+      fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`)
+        .then(r => r.json())
+        .then(json => {
+          if (json && json.status === 'ok' && Array.isArray(json.items) && json.items.length) {
+            status.textContent = '● Live Feed Active + Curated Notes';
+            document.getElementById('live-grid').innerHTML = json.items.slice(0, 6).map(it => {
+              const dt = it.pubDate ? new Date(it.pubDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recent';
+              return `
+                <article class="insight-card">
+                  <div>
+                    <div class="insight-meta"><span class="insight-tag">Live News</span><span>${esc(dt)}</span></div>
+                    <h2 class="insight-title">${esc(it.title)}</h2>
+                  </div>
+                  <a href="${esc(it.link)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;">Read headline ↗</a>
+                </article>`;
+            }).join('');
+          } else {
+            status.textContent = 'Curated Notes (Live feed unavailable)';
+          }
+        })
+        .catch(() => {
+          status.textContent = 'Curated Notes (Offline / feed blocked)';
+        });
+    }
+
+    renderNotes();
+    refreshFeed();
+  </script>
+</body>
+</html>
