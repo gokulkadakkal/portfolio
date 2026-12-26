@@ -104,16 +104,21 @@
             <div class="portrait-wrap">
               <img id="hero-photo" src="assets/gokul-dp.jpg" alt="Portrait of Gokul G, Digital Marketer" width="540" height="540" fetchpriority="high" />
             </div>
-            <div class="portrait-caption">
+            <div class="portrait-caption portrait-caption-3">
               <div>
                 <div class="cap-val" id="cap-years">6+</div>
-                <div class="cap-lbl" data-i18n="cap_years">Years Experience</div>
+                <div class="cap-lbl" data-i18n="cap_years">Total Work Exp.</div>
+              </div>
+              <div>
+                <div class="cap-val" id="cap-mkt">3+</div>
+                <div class="cap-lbl" data-i18n="cap_mkt">Digital Mktg Exp.</div>
               </div>
               <div>
                 <div class="cap-val" id="cap-brands">36+</div>
-                <div class="cap-lbl" data-i18n="cap_brands">Brands Managed</div>
+                <div class="cap-lbl" data-i18n="cap_brands">Agency Brands*</div>
               </div>
             </div>
+            <p class="cap-footnote" data-i18n="cap_note">*Client accounts handled at MultySense Associates since Oct 2026.</p>
           </div>
         </aside>
       </div>
@@ -247,6 +252,38 @@
 
           <div id="contact-links" class="contact-links"></div>
         </div>
+
+        <form id="inquiry-form" class="inquiry-form reveal" novalidate>
+          <h3 class="inquiry-title" data-i18n="inq_title">Quick Inquiry</h3>
+          <p class="inquiry-note" data-i18n="inq_note">Fill in the details and your message will open in WhatsApp, ready to send.</p>
+          <div class="inquiry-grid">
+            <label class="inquiry-field">
+              <span data-i18n="inq_name">Your name</span>
+              <input type="text" name="name" required maxlength="80" autocomplete="name" />
+            </label>
+            <label class="inquiry-field">
+              <span data-i18n="inq_company">Business / company</span>
+              <input type="text" name="company" maxlength="100" autocomplete="organization" />
+            </label>
+            <label class="inquiry-field inquiry-full">
+              <span data-i18n="inq_need">I'm interested in</span>
+              <select name="need">
+                <option value="" data-i18n="inq_need_ph">Select an option</option>
+                <option value="meta" data-i18n="inq_need_meta">Meta Ads / lead generation</option>
+                <option value="seo" data-i18n="inq_need_seo">SEO / content</option>
+                <option value="creative" data-i18n="inq_need_creative">Creative campaign graphics</option>
+                <option value="role" data-i18n="inq_need_role">Job / full-time role</option>
+                <option value="other" data-i18n="inq_need_other">Something else</option>
+              </select>
+            </label>
+            <label class="inquiry-field inquiry-full">
+              <span data-i18n="inq_msg">Message</span>
+              <textarea name="message" rows="4" required maxlength="800"></textarea>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="inq_submit">Send via WhatsApp</button>
+          <p id="inquiry-error" class="inquiry-error" role="alert" hidden></p>
+        </form>
       </div>
     </section>
   </main>
@@ -290,6 +327,11 @@
         <button class="modal-close" type="button" onclick="closeModal('lightbox-modal')" aria-label="Close image preview">✕</button>
       </div>
       <div id="lb-body" style="display:flex;justify-content:center;background:var(--bg-main);border-radius:12px;overflow:hidden;padding:8px;"></div>
+      <div class="lightbox-nav">
+        <button id="lb-prev" type="button" class="btn btn-secondary btn-sm" onclick="window.__stepLightbox(-1)">← Previous</button>
+        <span id="lb-count" style="font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums;"></span>
+        <button id="lb-next" type="button" class="btn btn-secondary btn-sm" onclick="window.__stepLightbox(1)">Next →</button>
+      </div>
     </div>
   </div>
 

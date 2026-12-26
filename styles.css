@@ -467,25 +467,34 @@ button, input, textarea, select { font-family: inherit; }
   transform: scale(1.06);
 }
 .portrait-caption {
-  margin-top: 16px;
+  margin-top: 14px;
   padding-top: 14px;
   border-top: 1px solid var(--border-subtle);
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  gap: 10px;
 }
+.portrait-caption-3 { grid-template-columns: repeat(3, 1fr); text-align: center; }
 .cap-val {
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 700;
   color: var(--text-main);
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
 }
 .cap-lbl {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--text-muted);
   margin-top: 3px;
+  line-height: 1.25;
+}
+.cap-footnote {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--text-subtle);
+  text-align: center;
+  line-height: 1.4;
 }
 
 /* Key Summary Strip */
@@ -609,7 +618,7 @@ button, input, textarea, select { font-family: inherit; }
   font-size: 14px;
 }
 .bar-name { color: var(--text-main); font-weight: 500; }
-.bar-val { color: var(--accent-secondary); font-family: var(--font-heading); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar-val { color: var(--text-main); font-family: var(--font-heading); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bar-track {
   height: 10px;
   width: 100%;
@@ -620,9 +629,10 @@ button, input, textarea, select { font-family: inherit; }
 .bar-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  background: var(--accent-primary);
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.bar-fill.is-conv { background: var(--accent-secondary); }
 
 /* Case Study Cards */
 .case-grid {
@@ -631,6 +641,7 @@ button, input, textarea, select { font-family: inherit; }
   gap: 20px;
 }
 @media (min-width: 760px) { .case-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1080px) { .case-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
 
 .case-card {
   background: var(--bg-card);
@@ -834,9 +845,17 @@ button, input, textarea, select { font-family: inherit; }
 }
 .gallery-thumb img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s ease; }
 .gallery-item:hover .gallery-thumb img { transform: scale(1.03); }
-.gallery-caption { padding: 14px 16px; }
+.gallery-caption { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
 .gallery-title { font-family: var(--font-heading); font-size: 15px; font-weight: 600; color: var(--text-main); }
-.gallery-meta { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+.gallery-meta { font-size: 12.5px; color: var(--text-muted); }
+.gallery-preview-cue { font-size: 12px; font-weight: 600; color: var(--accent-primary); margin-top: 6px; display: inline-flex; align-items: center; gap: 4px; }
+.lightbox-nav {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
 
 /* Skills Grid */
 .skills-grid {
@@ -1231,3 +1250,36 @@ button, input, textarea, select { font-family: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Quick inquiry form (WhatsApp-based) */
+.inquiry-form {
+  margin-top: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+@media (min-width: 860px) { .inquiry-form { padding: 40px; } }
+.inquiry-title { font-size: 22px; font-weight: 700; margin: 0 0 6px; font-family: var(--font-heading); }
+.inquiry-note { color: var(--text-muted); font-size: 14px; margin: 0 0 20px; }
+.inquiry-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 20px; }
+@media (min-width: 640px) { .inquiry-grid { grid-template-columns: 1fr 1fr; } }
+.inquiry-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-muted); }
+.inquiry-full { grid-column: 1 / -1; }
+.inquiry-field input,
+.inquiry-field select,
+.inquiry-field textarea {
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  font: inherit;
+  width: 100%;
+}
+.inquiry-field textarea { resize: vertical; }
+.inquiry-field input:focus,
+.inquiry-field select:focus,
+.inquiry-field textarea:focus { outline: 2px solid var(--accent-primary); outline-offset: 1px; }
+.inquiry-error { color: #F87171; font-size: 14px; margin: 12px 0 0; }

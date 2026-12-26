@@ -1,6 +1,6 @@
 /**
  * Gokul G — Public Portfolio Interactive Logic
- * Pure public view: NO admin logic, NO frontend passwords, NO empty slots.
+ * Pure public view: zero admin controls, zero frontend auth, exact metric labels.
  */
 (function () {
   const DATA = window.PORTFOLIO_DATA;
@@ -18,43 +18,46 @@
       hero_eyebrow: 'Personal Brand & Portfolio',
       cta_work: 'View Selected Work',
       cta_cv: 'Download CV',
-      cap_years: 'Years Experience',
-      cap_brands: 'Brands Managed',
+      cap_years: 'Total Work Exp.',
+      cap_mkt: 'Digital Mktg Exp.',
+      cap_brands: 'Agency Brands*',
+      cap_note: '*Client accounts handled at MultySense Associates since Oct 2026.',
       cs_eyebrow: 'Selected Work · Meta Ads',
       cs_title: 'Campaign Case Studies',
-      cs_desc: 'Anonymized 7-day Meta Ads performance records (19–25 Dec 2026) spanning five industries. Actual spend, results, cost efficiency, strategy, and learnings — zero fabricated figures.',
-      kpi_total: 'Leads & Conversations',
+      cs_desc: 'Three prioritized Meta Ads lead-generation case studies (19–25 Dec 2026), plus two additional sector snapshots. Form leads and messaging conversations are labeled separately — zero fabricated figures.',
+      kpi_leads: 'Form Leads (5 Sectors)',
+      kpi_conv: 'Messaging Conversations',
       kpi_spend: 'Total Ad Spend (7 Days)',
-      kpi_cpl: 'Blended Cost / Result',
-      kpi_sectors: 'Industries Reported',
+      kpi_featured_cpl: 'Featured 3 Avg Cost / Lead',
       chart_title: '7-Day Performance Comparison',
-      chart_sub: 'Reported period: 19–25 Dec 2026 · Client-confidential snapshot',
+      chart_sub: 'Reported period: 19–25 Dec 2026 · Blue: Form Leads · Cyan: Conversations',
       m_results: 'Results',
       m_cpl: 'Cost / Result',
       m_spend: 'Ad Spend',
-      all_ind: 'All Industries',
+      feat_3: 'Featured 3',
+      all_ind: 'All 5 Sectors',
       all_cat: 'All Work',
       lbl_spend: 'Ad Spend',
-      lbl_cpl: 'Cost / Result',
       lbl_reach: 'Reach',
       lbl_impr: 'Impressions',
       lbl_strategy: 'Strategy',
       lbl_learning: 'Key Learning',
       btn_view_case: 'View Case Study →',
-      conf_note: 'All client names, logos, ad account IDs, and campaign screenshots are kept strictly confidential. Messaging conversations are reported separately from Instant Form leads.',
+      conf_note: 'All client names, logos, ad account IDs, and campaign screenshots are kept strictly confidential. Form leads (Cost / Lead) and messaging conversations (Cost / Conversation) are reported separately.',
       proj_eyebrow: 'Digital Projects & Creatives',
       proj_title: 'Featured Website Project',
       proj_desc: 'Real brand work delivered collaboratively with my team.',
       btn_visit: 'Visit Live Website ↗',
       gal_title: 'Creative Portfolio',
-      gal_desc: 'Selected campaign graphics and visual creatives.',
+      gal_desc: 'Click any creative to open the full-size preview (supports Next / Previous navigation).',
+      preview_cue: 'Preview full size ↗',
       sk_eyebrow: 'Core Capabilities',
       sk_title: 'Skills & Tools',
       sk_desc: 'Practical strengths grounded in hands-on campaign delivery, reporting, and business operations.',
       ops_label: 'Operations & HR Foundation',
       exp_eyebrow: 'Career Background',
       exp_title: 'Experience',
-      exp_desc: 'Over six years across digital marketing execution, office administration, HR coordination, and customer relations.',
+      exp_desc: '6+ years total work experience across Office Administration, HR Coordination, and Digital Marketing — including 3+ years of social media and creative execution, and dedicated multi-client paid ads at MultySense Associates since Oct 2026.',
       cred_edu: 'Education',
       cred_certs: 'Certifications & Languages',
       ins_eyebrow: 'Notes & Industry Updates',
@@ -63,7 +66,21 @@
       ct_eyebrow: 'Get In Touch',
       ct_title: "Let's Discuss Your Next Campaign or Role",
       ct_desc: 'Available for Digital Marketing, Meta Ads, Performance Reporting, Operations, and HR Coordination opportunities in Kerala, UAE, USA, Europe, or remote.',
-      ct_wa: 'WhatsApp'
+      ct_wa: 'WhatsApp',
+      inq_title: 'Quick Inquiry',
+      inq_note: 'Fill in the details and your message will open in WhatsApp, ready to send.',
+      inq_name: 'Your name',
+      inq_company: 'Business / company',
+      inq_need: "I'm interested in",
+      inq_need_ph: 'Select an option',
+      inq_need_meta: 'Meta Ads / lead generation',
+      inq_need_seo: 'SEO / content',
+      inq_need_creative: 'Creative campaign graphics',
+      inq_need_role: 'Job / full-time role',
+      inq_need_other: 'Something else',
+      inq_msg: 'Message',
+      inq_submit: 'Send via WhatsApp',
+      inq_error: 'Please enter your name and a message.'
     },
     ml: {
       nav_sub: 'ഡിജിറ്റൽ മാർക്കറ്റർ',
@@ -76,24 +93,26 @@
       hero_eyebrow: 'പേഴ്സണൽ ബ്രാൻഡ് & പോർട്ട്ഫോളിയോ',
       cta_work: 'വർക്കുകൾ കാണുക',
       cta_cv: 'CV ഡൗൺലോഡ്',
-      cap_years: 'വർഷത്തെ പരിചയം',
-      cap_brands: 'ബ്രാൻഡുകൾ മാനേജ് ചെയ്തു',
+      cap_years: 'ആകെ പരിചയം',
+      cap_mkt: 'മാർക്കറ്റിംഗ്',
+      cap_brands: 'ബ്രാൻഡുകൾ*',
+      cap_note: '*Oct 2026 മുതൽ MultySense Associates-ൽ മാനേജ് ചെയ്ത ക്ലയന്റ് അക്കൗണ്ടുകൾ.',
       cs_eyebrow: 'പ്രധാന വർക്കുകൾ · Meta Ads',
       cs_title: 'കാമ്പെയ്‌ൻ കേസ് സ്റ്റഡികൾ',
-      cs_desc: 'അഞ്ച് മേഖലകളിലെ 7 ദിവസത്തെ (19–25 Dec 2026) യഥാർത്ഥ Meta Ads പെർഫോമൻസ് വിവരങ്ങൾ. ക്ലയന്റ് പേരുകൾ പൂർണ്ണമായി മറച്ചിരിക്കുന്നു.',
-      kpi_total: 'ലീഡുകളും സംഭാഷണങ്ങളും',
+      cs_desc: '19–25 Dec 2026-ലെ പ്രധാന 3 ലീഡ് ജനറേഷൻ കേസ് സ്റ്റഡികളും മറ്റ് 2 മേഖലകളും. ഫോം ലീഡുകളും മെസ്സേജിംഗ് സംഭാഷണങ്ങളും വേർതിരിച്ചാണ് കാണിക്കുന്നത്.',
+      kpi_leads: 'ഫോം ലീഡുകൾ (5 മേഖല)',
+      kpi_conv: 'മെസ്സേജിംഗ് സംഭാഷണങ്ങൾ',
       kpi_spend: 'ആകെ ചെലവ് (7 ദിവസം)',
-      kpi_cpl: 'ശരാശരി നിരക്ക് / റിസൾട്ട്',
-      kpi_sectors: 'മേഖലകൾ',
+      kpi_featured_cpl: 'പ്രധാന 3 ശരാശരി / ലീഡ്',
       chart_title: '7 ദിവസത്തെ പെർഫോമൻസ് താരതമ്യം',
-      chart_sub: 'കാലാവധി: 19–25 Dec 2026 · ക്ലയന്റ് പ്രൈവസി സംരക്ഷിതം',
+      chart_sub: 'കാലാവധി: 19–25 Dec 2026 · നീല: ഫോം ലീഡ് · സയാൻ: സംഭാഷണം',
       m_results: 'റിസൾട്ടുകൾ',
       m_cpl: 'ഒന്നിനുള്ള നിരക്ക്',
       m_spend: 'ആകെ ചെലവ്',
-      all_ind: 'എല്ലാ മേഖലകളും',
+      feat_3: 'പ്രധാന 3',
+      all_ind: 'എല്ലാ 5 മേഖലകളും',
       all_cat: 'എല്ലാം',
       lbl_spend: 'ആകെ ചെലവ്',
-      lbl_cpl: 'ഒന്നിനുള്ള നിരക്ക്',
       lbl_reach: 'റീച്ച്',
       lbl_impr: 'ഇംപ്രഷനുകൾ',
       lbl_strategy: 'സ്ട്രാറ്റജി',
@@ -105,14 +124,15 @@
       proj_desc: 'ടീമിനൊപ്പം ചേർന്ന് പൂർത്തിയാക്കിയ യഥാർത്ഥ ബ്രാൻഡ് വെബ്സൈറ്റ്.',
       btn_visit: 'വെബ്സൈറ്റ് സന്ദർശിക്കുക ↗',
       gal_title: 'ക്രിയേറ്റീവ് പോർട്ട്ഫോളിയോ',
-      gal_desc: 'തിരഞ്ഞെടുത്ത കാമ്പെയ്‌ൻ ഗ്രാഫിക്സുകളും ഡിസൈനുകളും.',
+      gal_desc: 'വലുതായി കാണാൻ ഏതെങ്കിലും ഡിസൈനിൽ ക്ലിക്ക് ചെയ്യുക.',
+      preview_cue: 'വലുതായി കാണുക ↗',
       sk_eyebrow: 'പ്രധാന കഴിവുകൾ',
       sk_title: 'സ്കില്ലുകളും ടൂളുകളും',
       sk_desc: 'നേരിട്ടുള്ള കാമ്പെയ്‌ൻ നടത്തിപ്പിലും ബിസിനസ് പ്രവർത്തനങ്ങളിലും നേടിയ അനുഭവം.',
       ops_label: 'ഓഫീസ് അഡ്മിൻ & HR പരിചയം',
       exp_eyebrow: 'കരിയർ പശ്ചാത്തലം',
       exp_title: 'പ്രവൃത്തിപരിചയം',
-      exp_desc: 'ഡിജിറ്റൽ മാർക്കറ്റിംഗ്, ഓഫീസ് അഡ്മിനിസ്ട്രേഷൻ, HR കോർഡിനേഷൻ, കസ്റ്റമർ റിലേഷൻസ് എന്നിവയിൽ 6+ വർഷത്തെ പരിചയം.',
+      exp_desc: 'ഓഫീസ് അഡ്മിനിസ്ട്രേഷൻ, HR കോർഡിനേഷൻ, ഡിജിറ്റൽ മാർക്കറ്റിംഗ് എന്നിവയിലായി 6+ വർഷത്തെ ആകെ പ്രവൃത്തിപരിചയം (അതിൽ 3+ വർഷം സോഷ്യൽ മീഡിയ & ക്രിയേറ്റീവ്; Oct 2026 മുതൽ MultySense-ൽ പെയ്ഡ് ആഡ്സ്).',
       cred_edu: 'വിദ്യാഭ്യാസം',
       cred_certs: 'സർട്ടിഫിക്കറ്റുകളും ഭാഷകളും',
       ins_eyebrow: 'മാർക്കറ്റിംഗ് കുറിപ്പുകൾ',
@@ -121,14 +141,30 @@
       ct_eyebrow: 'ബന്ധപ്പെടുക',
       ct_title: 'നിങ്ങളുടെ അടുത്ത കാമ്പെയ്‌നോ ജോലിയോ കുറിച്ച് സംസാരിക്കാം',
       ct_desc: 'കേരളം, UAE, USA, Europe എന്നിവിടങ്ങളിലോ റിമോട്ട് ആയോ അവസരങ്ങൾക്കായി ലഭ്യമാണ്.',
-      ct_wa: 'WhatsApp'
+      ct_wa: 'WhatsApp',
+      inq_title: 'ചെറിയ അന്വേഷണം',
+      inq_note: 'വിവരങ്ങൾ നൽകുക; നിങ്ങളുടെ സന്ദേശം WhatsApp-ൽ തയ്യാറായി തുറക്കും.',
+      inq_name: 'നിങ്ങളുടെ പേര്',
+      inq_company: 'ബിസിനസ് / കമ്പനി',
+      inq_need: 'എനിക്ക് താല്പര്യം',
+      inq_need_ph: 'ഒന്ന് തിരഞ്ഞെടുക്കുക',
+      inq_need_meta: 'Meta Ads / ലീഡ് ജനറേഷൻ',
+      inq_need_seo: 'SEO / കണ്ടന്റ്',
+      inq_need_creative: 'ക്രിയേറ്റീവ് കാമ്പെയ്ൻ ഗ്രാഫിക്സ്',
+      inq_need_role: 'ജോലി / ഫുൾ-ടൈം റോൾ',
+      inq_need_other: 'മറ്റുള്ളവ',
+      inq_msg: 'സന്ദേശം',
+      inq_submit: 'WhatsApp വഴി അയയ്ക്കുക',
+      inq_error: 'പേരും സന്ദേശവും നൽകുക.'
     }
   };
 
   let lang = 'en';
-  let csFilter = 'all';
+  let csFilter = 'featured'; // Default: prioritize the 3 strongest Lead Generation case studies!
   let galFilter = 'all';
   let chartMetric = 'results';
+  let lbIndex = 0;
+  let lbList = [];
 
   const esc = s => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -144,7 +180,6 @@
     layers: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'
   };
 
-  // Language
   window.setLang = function (l) {
     lang = l === 'ml' ? 'ml' : 'en';
     document.documentElement.lang = lang;
@@ -167,7 +202,6 @@
     });
   }
 
-  // Case study chart toggle
   window.setChartMetric = function (m) {
     chartMetric = m;
     ['results', 'cpl', 'spend'].forEach(k => {
@@ -178,7 +212,9 @@
   };
 
   function getFilteredCases() {
-    return csFilter === 'all' ? DATA.caseStudies : DATA.caseStudies.filter(c => c.category === csFilter);
+    if (csFilter === 'featured') return DATA.caseStudies.filter(c => c.featured);
+    if (csFilter === 'all') return DATA.caseStudies;
+    return DATA.caseStudies.filter(c => c.category === csFilter);
   }
 
   function renderHero() {
@@ -191,6 +227,7 @@
     document.getElementById('hero-location').textContent = lang === 'ml' ? p.locationMl : p.locationEn;
     document.getElementById('hero-relocation').textContent = lang === 'ml' ? p.relocationMl : p.relocationEn;
     document.getElementById('cap-years').textContent = p.experienceYears;
+    document.getElementById('cap-mkt').textContent = p.marketingYears || '3+';
     document.getElementById('cap-brands').textContent = p.brandsHandled;
 
     const waText = encodeURIComponent(
@@ -203,17 +240,22 @@
 
   function renderKPIs() {
     const list = DATA.caseStudies;
-    const totalResults = list.reduce((s, c) => s + c.results, 0);
+    const formLeadsList = list.filter(c => c.resultType === 'lead');
+    const convList = list.filter(c => c.resultType === 'conversation');
+    const totalFormLeads = formLeadsList.reduce((s, c) => s + c.results, 0);
+    const totalConvos = convList.reduce((s, c) => s + c.results, 0);
     const totalSpend = list.reduce((s, c) => s + c.spend, 0);
-    const blended = totalResults > 0 ? totalSpend / totalResults : 0;
-    const formLeads = list.filter(c => c.resultUnitEn === 'Leads').reduce((s, c) => s + c.results, 0);
-    const convos = totalResults - formLeads;
+
+    const feat = list.filter(c => c.featured);
+    const featLeads = feat.reduce((s, c) => s + c.results, 0);
+    const featSpend = feat.reduce((s, c) => s + c.spend, 0);
+    const featAvgCpl = featLeads > 0 ? featSpend / featLeads : 0;
 
     const items = [
-      { val: fmtInt(totalResults), lbl: t('kpi_total'), sub: `${formLeads} ${lang === 'ml' ? 'ഫോം ലീഡ്' : 'leads'} + ${convos} ${lang === 'ml' ? 'സംഭാഷണം' : 'conversations'}`, accent: true },
+      { val: fmtInt(totalFormLeads), lbl: t('kpi_leads'), sub: lang === 'ml' ? 'ഇൻസ്റ്റന്റ് ഫോം ലീഡുകൾ മാത്രം' : 'Instant Form leads only', accent: false },
+      { val: fmtInt(totalConvos), lbl: t('kpi_conv'), sub: lang === 'ml' ? 'ആരോഗ്യ മേഖല (₹81.20 / ചാറ്റ്)' : 'Healthcare chat (₹81.20 / conv.)', accent: true },
       { val: fmtINR(totalSpend), lbl: t('kpi_spend'), sub: '19–25 Dec 2026' },
-      { val: fmtINR(blended), lbl: t('kpi_cpl'), sub: lang === 'ml' ? '5 മേഖലകളുടെ ശരാശരി' : 'Blended average' },
-      { val: String(list.length), lbl: t('kpi_sectors'), sub: lang === 'ml' ? 'മൾട്ടി-ക്ലയന്റ് റിപ്പോർട്ട്' : 'Distinct sectors' }
+      { val: fmtINR(featAvgCpl), lbl: t('kpi_featured_cpl'), sub: `${fmtInt(featLeads)} ${lang === 'ml' ? 'ഫോം ലീഡുകൾ' : 'form leads'}` }
     ];
     document.getElementById('kpi-strip').innerHTML = items.map(it => `
       <div class="kpi-card">
@@ -224,7 +266,10 @@
   }
 
   function renderCaseFilters() {
-    const chips = [{ id: 'all', label: t('all_ind') }];
+    const chips = [
+      { id: 'featured', label: t('feat_3') },
+      { id: 'all', label: t('all_ind') }
+    ];
     DATA.caseStudies.forEach(c => {
       chips.push({ id: c.category, label: lang === 'ml' ? c.industryMl : c.industryEn });
     });
@@ -246,9 +291,15 @@
     document.getElementById('cs-chart').innerHTML = list.map((c, idx) => {
       const val = vals[idx];
       const pct = Math.max((val / maxVal) * 100, 4);
-      const disp = chartMetric === 'results'
-        ? `${fmtInt(val)} ${lang === 'ml' ? c.resultUnitMl : c.resultUnitEn}`
-        : fmtINR(val);
+      const isConv = c.resultType === 'conversation';
+      let disp;
+      if (chartMetric === 'results') {
+        disp = `${fmtInt(val)} ${lang === 'ml' ? c.resultUnitMl : c.resultUnitEn}`;
+      } else if (chartMetric === 'spend') {
+        disp = fmtINR(val);
+      } else {
+        disp = `${fmtINR(val)} / ${isConv ? (lang === 'ml' ? 'ചാറ്റ്' : 'conv.') : (lang === 'ml' ? 'ലീഡ്' : 'lead')}`;
+      }
       return `
         <div>
           <div class="bar-row-top">
@@ -256,7 +307,7 @@
             <span class="bar-val">${esc(disp)}</span>
           </div>
           <div class="bar-track" role="img" aria-label="${esc(c.industryEn)}: ${esc(disp)}">
-            <div class="bar-fill" style="width:${pct.toFixed(1)}%;"></div>
+            <div class="bar-fill ${isConv ? 'is-conv' : ''}" style="width:${pct.toFixed(1)}%;"></div>
           </div>
         </div>`;
     }).join('');
@@ -264,11 +315,14 @@
 
   function renderCaseCards() {
     const list = getFilteredCases();
-    document.getElementById('cs-grid').innerHTML = list.map(c => {
+    const grid = document.getElementById('cs-grid');
+    grid.classList.toggle('cols-3', list.length === 3);
+    grid.innerHTML = list.map(c => {
       const title = lang === 'ml' ? c.titleMl : c.titleEn;
       const industry = lang === 'ml' ? c.industryMl : c.industryEn;
       const obj = lang === 'ml' ? c.objectiveMl : c.objectiveEn;
       const unit = lang === 'ml' ? c.resultUnitMl : c.resultUnitEn;
+      const costLbl = lang === 'ml' ? c.costLabelMl : c.costLabelEn;
       const strategy = lang === 'ml' ? c.strategyMl : c.strategyEn;
       const learning = lang === 'ml' ? c.learningMl : c.learningEn;
       return `
@@ -285,12 +339,12 @@
 
             <div class="case-metrics" style="margin-top:16px;">
               <div>
-                <div class="cm-val highlight">${fmtInt(c.results)}</div>
+                <div class="cm-val ${c.resultType === 'conversation' ? 'highlight' : ''}">${fmtInt(c.results)}</div>
                 <div class="cm-lbl">${esc(unit)}</div>
               </div>
               <div>
                 <div class="cm-val">${fmtINR(c.costPerResult)}</div>
-                <div class="cm-lbl">${esc(t('lbl_cpl'))}</div>
+                <div class="cm-lbl">${esc(costLbl)}</div>
               </div>
               <div>
                 <div class="cm-val">${fmtINR(c.spend).replace('.00', '')}</div>
@@ -325,7 +379,7 @@
     document.getElementById('cm-body').innerHTML = `
       <div class="modal-metrics">
         <div class="mm-box"><div class="mm-val cyan">${fmtInt(c.results)}</div><div class="mm-lbl">${esc(lang === 'ml' ? c.resultUnitMl : c.resultUnitEn)}</div></div>
-        <div class="mm-box"><div class="mm-val">${fmtINR(c.costPerResult)}</div><div class="mm-lbl">${esc(t('lbl_cpl'))}</div></div>
+        <div class="mm-box"><div class="mm-val">${fmtINR(c.costPerResult)}</div><div class="mm-lbl">${esc(lang === 'ml' ? c.costLabelMl : c.costLabelEn)}</div></div>
         <div class="mm-box"><div class="mm-val">${fmtINR(c.spend)}</div><div class="mm-lbl">${esc(t('lbl_spend'))}</div></div>
         <div class="mm-box"><div class="mm-val">${c.reach > 0 ? fmtInt(c.reach) : '—'}</div><div class="mm-lbl">${esc(t('lbl_reach'))}</div></div>
       </div>
@@ -348,6 +402,10 @@
     openModal('case-modal');
   };
 
+  function getValidDesigns() {
+    return (DATA.designs || []).filter(d => d && d.imageUrl && String(d.imageUrl).trim() !== '');
+  }
+
   function renderFeaturedAndGallery() {
     const fp = DATA.featuredProject;
     if (fp) {
@@ -367,8 +425,7 @@
         </div>`;
     }
 
-    // Only show Creative Gallery when REAL artwork images exist (zero empty slots publicly!)
-    const validDesigns = (DATA.designs || []).filter(d => d && d.imageUrl && String(d.imageUrl).trim() !== '');
+    const validDesigns = getValidDesigns();
     const wrap = document.getElementById('creative-gallery-section');
     if (!validDesigns.length) {
       wrap.style.display = 'none';
@@ -377,33 +434,50 @@
     wrap.style.display = 'block';
 
     const cats = ['all', ...Array.from(new Set(validDesigns.map(d => d.category).filter(Boolean)))];
-    const filterEl = document.getElementById('gallery-filters');
-    filterEl.innerHTML = cats.length > 1
+    document.getElementById('gallery-filters').innerHTML = cats.length > 1
       ? cats.map(ct => `<button type="button" class="filter-chip ${galFilter === ct ? 'active' : ''}" onclick="window.__filterGallery('${esc(ct)}')">${esc(ct === 'all' ? t('all_cat') : ct)}</button>`).join('')
       : '';
 
-    const shown = galFilter === 'all' ? validDesigns : validDesigns.filter(d => d.category === galFilter);
-    document.getElementById('gallery-grid').innerHTML = shown.map(d => {
+    lbList = galFilter === 'all' ? validDesigns : validDesigns.filter(d => d.category === galFilter);
+    document.getElementById('gallery-grid').innerHTML = lbList.map((d, idx) => {
       const title = lang === 'ml' ? (d.titleMl || d.titleEn) : d.titleEn;
       const meta = d.contribution || d.objective || d.category || '';
       return `
-        <button type="button" class="gallery-item" onclick="window.__openLightbox('${esc(d.id)}')">
+        <button type="button" class="gallery-item" onclick="window.__openLightbox(${idx})">
           <div class="gallery-thumb"><img src="${esc(d.imageUrl)}" alt="${esc(title)}" loading="lazy" /></div>
           <div class="gallery-caption">
             <div class="gallery-title">${esc(title)}</div>
             <div class="gallery-meta">${esc(meta)}</div>
+            <span class="gallery-preview-cue">${esc(t('preview_cue'))}</span>
           </div>
         </button>`;
     }).join('');
   }
   window.__filterGallery = function (ct) { galFilter = ct; renderFeaturedAndGallery(); };
-  window.__openLightbox = function (id) {
-    const d = (DATA.designs || []).find(x => x.id === id);
-    if (!d || !d.imageUrl) return;
+
+  function paintLightbox() {
+    const d = lbList[lbIndex];
+    if (!d) return;
     document.getElementById('lb-title').textContent = lang === 'ml' ? (d.titleMl || d.titleEn) : d.titleEn;
     document.getElementById('lb-meta').textContent = [d.objective, d.contribution].filter(Boolean).join(' · ');
-    document.getElementById('lb-body').innerHTML = `<img src="${esc(d.imageUrl)}" alt="${esc(d.titleEn)}" style="max-height:74vh;width:auto;border-radius:8px;" />`;
+    document.getElementById('lb-body').innerHTML = `<img src="${esc(d.imageUrl)}" alt="${esc(d.titleEn)}" style="max-height:70vh;width:auto;border-radius:8px;" />`;
+    const countEl = document.getElementById('lb-count');
+    if (countEl) countEl.textContent = `${lbIndex + 1} / ${lbList.length}`;
+    const prevBtn = document.getElementById('lb-prev');
+    const nextBtn = document.getElementById('lb-next');
+    if (prevBtn) prevBtn.disabled = lbList.length <= 1;
+    if (nextBtn) nextBtn.disabled = lbList.length <= 1;
+  }
+  window.__openLightbox = function (index) {
+    if (!lbList.length) return;
+    lbIndex = index;
+    paintLightbox();
     openModal('lightbox-modal');
+  };
+  window.__stepLightbox = function (dir) {
+    if (!lbList.length) return;
+    lbIndex = (lbIndex + dir + lbList.length) % lbList.length;
+    paintLightbox();
   };
 
   function renderSkills() {
@@ -480,9 +554,7 @@
       { lbl: 'Phone / WhatsApp', val: p.phone, href: `tel:${p.phone.replace(/\s+/g, '')}` },
       { lbl: 'LinkedIn', val: p.linkedin.replace(/^https?:\/\/(www\.)?/, ''), href: p.linkedin }
     ];
-    if (p.facebook) rows.push({ lbl: 'Facebook', val: p.facebook.replace(/^https?:\/\/(www\.)?/, ''), href: p.facebook });
-    if (p.youtube) rows.push({ lbl: 'YouTube', val: p.youtube.replace(/^https?:\/\/(www\.)?/, ''), href: p.youtube });
-    if (p.blog) rows.push({ lbl: 'Blog (Sportset Malayalam)', val: p.blog.replace(/^https?:\/\/(www\.)?/, ''), href: p.blog });
+    if (p.youtube) rows.push({ lbl: 'YouTube (Sportset Malayalam)', val: 'youtube.com/@sportsetmalayalam', href: p.youtube });
 
     document.getElementById('contact-links').innerHTML = rows.map(r => `
       <a href="${esc(r.href)}" target="${r.href.startsWith('http') ? '_blank' : '_self'}" rel="noopener" class="contact-item">
@@ -490,11 +562,39 @@
           <div class="contact-item-lbl">${esc(r.lbl)}</div>
           <div class="contact-item-val">${esc(r.val)}</div>
         </div>
-        <span style="color:var(--accent-secondary);font-weight:700;" aria-hidden="true">↗</span>
+        <span style="color:var(--accent-primary);font-weight:700;" aria-hidden="true">↗</span>
       </a>`).join('');
   }
 
-  // Modal helpers + Escape key close
+  function initInquiryForm() {
+    const form = document.getElementById('inquiry-form');
+    if (!form) return;
+    const errEl = document.getElementById('inquiry-error');
+    form.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const fd = new FormData(form);
+      const name = (fd.get('name') || '').toString().trim();
+      const message = (fd.get('message') || '').toString().trim();
+      if (!name || !message) {
+        errEl.textContent = t('inq_error');
+        errEl.hidden = false;
+        return;
+      }
+      errEl.hidden = true;
+      const needSel = form.elements['need'];
+      const needTxt = needSel.value ? needSel.options[needSel.selectedIndex].text : '';
+      const company = (fd.get('company') || '').toString().trim();
+      const lines = [
+        `Name: ${name}`,
+        company ? `Business: ${company}` : null,
+        needTxt ? `Interested in: ${needTxt}` : null,
+        `Message: ${message}`
+      ].filter(Boolean).join('\n');
+      const url = `https://wa.me/${DATA.profile.whatsapp}?text=${encodeURIComponent(lines)}`;
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+
   function openModal(id) {
     document.getElementById(id).classList.remove('hidden');
     document.body.style.overflow = 'hidden';
@@ -507,6 +607,9 @@
     el.addEventListener('click', ev => { if (ev.target === el) window.closeModal(el.id); });
   });
   document.addEventListener('keydown', ev => {
+    const lbOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
+    if (lbOpen && ev.key === 'ArrowRight') { window.__stepLightbox(1); return; }
+    if (lbOpen && ev.key === 'ArrowLeft') { window.__stepLightbox(-1); return; }
     if (ev.key === 'Escape') {
       ['case-modal', 'lightbox-modal'].forEach(id => {
         const el = document.getElementById(id);
@@ -516,7 +619,6 @@
     }
   });
 
-  // Subtle scroll reveal
   function initReveal() {
     const els = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
@@ -527,7 +629,7 @@
       entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.06 });
     els.forEach(el => obs.observe(el));
   }
 
@@ -548,5 +650,6 @@
   }
 
   renderAll();
+  initInquiryForm();
   initReveal();
 })();
